@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <title>BOARD</title>
+</head>
+<body>
+<h1>TEST BOARD</h1>
+
+<!-- 1. 글쓰기 폼 -->
+<form action="/write" method="post">
+  <div>
+    <label>제목:</label>
+    <input type="text" name="title" required>
+  </div>
+  <br>
+  <div>
+    <label>내용:</label>
+    <textarea name="content" rows="4" cols="30" required></textarea>
+  </div>
+  <br>
+  <button type="submit">작성하기</button>
+</form>
+
+<hr>
+
+<!-- 2. 게시글 목록 보기 -->
+<h2>게시글 목록</h2>
+<ul>
+  <li th:each="article : ${articles}">
+    <strong th:text="${article.title}">제목</strong>:
+    <span th:text="${article.content}">내용</span>
+  </li>
+</ul>
+</body>
+</html>
