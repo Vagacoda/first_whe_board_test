@@ -8,7 +8,7 @@ import org.springframework.web.bind.annotation.GetMapping
 import org.springframework.web.bind.annotation.PostMapping
 import org.springframework.web.bind.annotation.RequestParam
 
-// 1. DB 테이블 구조
+// 1. DB 테이블 구조 Entity JPA
 @Entity
 class Article(
     @Id @GeneratedValue(strategy = GenerationType.IDENTITY)
@@ -17,17 +17,17 @@ class Article(
     var content: String
 )
 
-// 2. DB 데이터 조종기
+// 2. DB 데이터 조종기 Repository
 interface ArticleRepository : JpaRepository<Article, Long>
 
 // 3. 웹 요청 처리기
-@Controller
+@Controller // Spring
 class ArticleController(
     private val articleRepository: ArticleRepository
 ) {
 
     // 게시글 목록 및 입력창 화면 띄우기
-    @GetMapping("/")
+    @GetMapping("/") //Spring
     fun index(model: Model): String {
         val articles = articleRepository.findAll()
         model.addAttribute("articles", articles)
@@ -35,8 +35,8 @@ class ArticleController(
     }
 
     // 글 등록 처리
-    @PostMapping("/write")
-    fun write(@RequestParam title: String, @RequestParam content: String): String {
+    @PostMapping("/write") //Spring
+    fun write(@RequestParam title: String, @RequestParam content: String): String { //Spring
         val article = Article(title = title, content = content)
         articleRepository.save(article)
         return "redirect:/" // 저장 후 메인 페이지로 이동
